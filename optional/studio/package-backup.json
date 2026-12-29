@@ -1,0 +1,21 @@
+{
+  "name": "rea",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "test": "node --test",
+    "sanity:new": "sanity init --bare --create-project \"REA Portfolio\" --dataset-default --no-mcp"
+  },
+  "dependencies": {
+    "@portabletext/react": "6.2.0",
+    "@sanity/code-input": "7.3.18",
+    "next": "16.4.6",
+    "next-sanity": "11.6.13",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "sanity": "5.14.1",
+    "styled-components": "6.7.0"
+  }
+}

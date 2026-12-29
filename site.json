@@ -1,0 +1,155 @@
+{
+  "brand": "Mori",
+  "colors": {
+    "background": "#131c17",
+    "ink": "#f6f2e6",
+    "accent": "#f4c66e",
+    "muted": "#adc4b4",
+    "border": "#40574a",
+    "lightBackground": "#f6f2e6",
+    "lightInk": "#131c17",
+    "lightMuted": "#455e50",
+    "lightBorder": "#b2bfae",
+    "lightAccent": "#865210"
+  },
+  "menu": "Menu",
+  "close": "Close",
+  "light": "Light",
+  "dark": "Dark",
+  "all": "Semua",
+  "empty": "Tidak ada hasil.",
+  "download": "Unduh Markdown",
+  "search": "Cari judul, event, tag…",
+  "results": "hasil",
+  "scroll": "Scroll",
+  "more": "All",
+  "pages": [
+    {
+      "slug": "home",
+      "title": "Home",
+      "sections": [
+        {
+          "kind": "hero",
+          "title": "Mori",
+          "subtitle": "Binary Lover",
+          "label": "AKA MORI",
+          "greetings": [
+            "Halo!",
+            "Hello!",
+            "こんにちは!",
+            "안녕하세요!",
+            "Hola!",
+            "Bonjour!",
+            "Ciao!"
+          ],
+          "facts": {
+            "Based": "Jakarta, ID",
+            "Local": "{time} WIB",
+            "Focus": "Web development",
+            "Status": "Open for work"
+          },
+          "timezone": "Asia/Jakarta",
+          "description": "web · linux · open source",
+          "introLabel": "Portfolio"
+        },
+        {
+          "kind": "text",
+          "label": "0x01 / About",
+          "description": "I'm Haekal, This site where i can write everything i d0, and i like to search.",
+          "href": "/about",
+          "skills": [
+            "Linux",
+            "Python",
+            "C",
+            "Java",
+            "Rev"
+          ],
+          "focus": [
+            ["Binary Exploitation", "Heap Exploit · Kernel Exploit"],
+            ["Reverse Engeneering", ".APK · LARP"],
+            ["Cryptografy", "Python · Project"]
+          ]
+        },
+        {
+          "kind": "writeups",
+          "label": "0x02 / Writeups",
+          "layout": "categories",
+          "latest": 8,
+          "href": "/writeups"
+        },
+        {
+          "kind": "projects",
+          "label": "0x03 / Projects",
+          "limit": 2,
+          "href": "/projects",
+          "layout": "stack"
+        },
+        {
+          "kind": "achievements",
+          "label": "0x04 / Record",
+          "limit": 3,
+          "href": "/achievements"
+        }
+      ]
+    },
+    {
+      "slug": "writeups",
+      "title": "Writeups",
+      "sections": [
+        {
+          "kind": "writeups",
+          "title": "Writeups",
+          "label": "0x02 / Writeups"
+        }
+      ]
+    },
+    {
+      "slug": "projects",
+      "title": "Projects",
+      "sections": [
+        {
+          "kind": "projects",
+          "title": "Projects",
+          "label": "0x03 / Projects",
+          "layout": "grid"
+        }
+      ]
+    },
+    {
+      "slug": "achievements",
+      "title": "Record",
+      "sections": [
+        {
+          "kind": "achievements",
+          "title": "Record",
+          "label": "0x04 / Record"
+        }
+      ]
+    },
+    {
+      "slug": "about",
+      "title": "About",
+      "sections": [
+        {
+          "kind": "text",
+          "title": "Mori",
+          "label": "0x01 / About",
+          "subtitle": "PWN Larper · Jakarta, ID",
+          "description": "Aku suka mengubah ide sederhana menjadi aplikasi web yang nyaman dipakai. Di sini aku menyimpan catatan tentang kode, sistem Linux, dan keputusan desain di balik proyekku.",
+          "items": ["Binary Exploitation", "Linux", "identical"]
+        }
+      ]
+    }
+  ],
+  "ticker": ["Binary Exploitation", "Reverse Engeneering", "Administration Network", "Trouble Shooting"],
+  "footer": "Wannabe huh?.",
+  "links": [
+    {
+      "title": "Email",
+      "href": "mailto:mhaekalhabiburahman@gmail.com"
+    }
+  ],
+  "quote": "Seperti berjalan di gurun pasir yang dihari terik, kita tidak akan tau mati kapan.",
+  "activity": "Catatan sepanjang tahun.",
+  "contact": "Say hi."
+}
