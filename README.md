@@ -4,12 +4,14 @@ Gunakan Node.js 24. Jalankan `npm ci` untuk instalasi bersih, lalu `npm run dev`
 
 ## Menulis tanpa terminal
 
-Setelah `.pages.yml` ada di GitHub, masuk ke [Pages CMS](https://app.pagescms.org/) dengan GitHub. Beri akses hanya ke `h4xme/h4xme.github.io`. Pilih repositori itu dan branch `main`.
+Setelah `.pages.yml` ada di GitHub, masuk ke [Pages CMS](https://app.pagescms.org/) dengan GitHub. Beri akses hanya ke `h4xme/h4xme.github.io`. Pilih repositori itu dan branch `content`. Jika belum ada, jalankan **Actions → Publish Content → Run workflow** dari `main` sekali untuk membuatnya.
 
 - Buka Writeups, Projects atau Achievements. Buat entri atau pilih artikel lama. Isi judul, tanggal dan isi. Cek blok kode dan gambar sebelum menyimpan. Nama file dibuat dari judul, gunakan huruf Latin dan angka agar slug valid.
 - Buka Pengaturan situs untuk mengubah About Me, kontak publik, keahlian atau teks berjalan. Biarkan opsi merge aktif agar konfigurasi halaman di luar formulir tetap tersimpan.
 - Unggah PNG, JPG, JPEG atau WebP hingga 5 MB. Hapus metadata lokasi dan sensor informasi pribadi sebelum mengunggah. Media di `public/uploads` bisa diakses meski belum dipasang di artikel.
-- Simpan di `main` untuk memicu publikasi. Pantau proses di GitHub Actions. Anggap semua yang disimpan sebagai data publik, termasuk riwayat revisi. Jangan masukkan token, kredensial, data pribadi atau draf rahasia.
+- Simpan di `content` sesering yang diperlukan. Untuk menerbitkan, jalankan **Actions → Publish Content → Run workflow** dari `main`. Workflow menggabungkan perubahan menjadi satu commit di `main`, menyamakan `content` dengan `main` dan menjalankan deploy. Tidak perlu membuat PR atau menghapus branch. Anggap semua yang disimpan sebagai data publik, termasuk riwayat revisi. Jangan masukkan token, kredensial, data pribadi atau draf rahasia.
+
+Workflow memerlukan izin push ke `main` dan force push ke `content`. Gunakan `content` khusus untuk CMS karena riwayat editnya diganti setelah publikasi. Jika ada Save baru saat push, periksa perubahan lalu jalankan ulang Publish Content. Jika commit sudah masuk ke `main` tetapi deploy gagal, periksa log dan ulangi job yang gagal di Actions.
 
 ## Mengubah situs
 

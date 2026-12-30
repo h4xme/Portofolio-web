@@ -1,0 +1,54 @@
+name: Publish Content
+
+on: workflow_dispatch
+
+concurrency: publish-content
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      published: ${{ steps.squash.outputs.published }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - id: squash
+        shell: bash
+        run: |
+          if ! git show-ref --verify --quiet refs/remotes/origin/content; then
+            git push --force-with-lease=refs/heads/content: origin HEAD:refs/heads/content
+            echo "Created content from main." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          content=$(git rev-parse refs/remotes/origin/content)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git merge --squash "$content"
+          if ! git diff --cached --quiet -- . ':!site.json' ':!public/notes/**' ':!public/uploads/**'; then
+            echo "::error::Changes outside CMS paths. Review content before publishing."
+            exit 1
+          fi
+          if git diff --cached --quiet; then
+            echo "No CMS changes to publish." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          git commit -m "content: update portfolio"
+          # Update both branches together only if no new CMS save arrived.
+          git push --atomic --force-with-lease="refs/heads/content:$content" origin HEAD:refs/heads/main HEAD:refs/heads/content
+          echo "published=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: publish
+    if: needs.publish.outputs.published == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
