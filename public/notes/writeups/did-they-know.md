@@ -12,6 +12,8 @@ tags:
   - Elf
   - PIE
 ---
+![image.png](/uploads/image-11.png)
+
 ## TL;DR
 
 Menelusuri bagaimana fungsi main() menentukan pesan yang ditampilkan kepada pemain.
