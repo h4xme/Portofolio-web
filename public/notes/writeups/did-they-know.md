@@ -1,6 +1,6 @@
 ---
 title: Did They Know ?
-date: 2026-12-20
+date: 2026-12-05
 category: PWN
 summary: >-
   Menelusuri bagaimana fungsi main() menentukan pesan yang ditampilkan kepada
