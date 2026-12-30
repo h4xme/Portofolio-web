@@ -1,10 +1,8 @@
 ---
-title: Its Still Dangerous
-date: 2026-12-20
+title: It's Still Dangerous
+date: 2026-12-05
 category: PWN
-summary: >-
-  Melakukan buffer overflow lalu bruteforce posisi rbp dan rsp di fungsi
-  its_okay().
+summary: Melakukan buffer overflow lalu bruteforce posisi rbp dan rsp di fungsi win().
 difficulty: Medium
 event: Pretest
 tags:
