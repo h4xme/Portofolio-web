@@ -29,7 +29,7 @@ Nx enabled: Tidak memungkinkan penulisan shell code
 
 ## Walkthrough
 
-> 1\) Recon
+### 1) Recon
 
 Ketika di decompile terdapat :
 
@@ -55,7 +55,7 @@ Dalam hal ini, sedikit resource usefull untuk solve chall ini :
 
 Namun ada sedikit penyesuaian pada payload, karena kita akan melakukan brute force kedepannya.
 
-> 2\) Exploitation Step
+### 2) Exploitation Step
 
 *2.1 Finding offset*
 
@@ -93,9 +93,9 @@ Setiap kali program berjalan, push rbp  akan merubah value pada rsp. Maka dari i
 
 Jadi fokus kita akan nembak ke arah win +4, agar alamat kita tidak berubah karen push rbp
 
->  3\) Payload Crafting
+###  3) Payload Crafting
 
-3.1 Final Solver:
+*3.1 Final Solver:*
 
 ![image.png](/uploads/image-9.png)
 
