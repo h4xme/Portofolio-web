@@ -1,10 +1,16 @@
 ---
-title: "Did They Know ?"
-summary: Menelusuri bagaimana fungsi main() menentukan pesan yang ditampilkan kepada pemain.
-category: PWN
+title: Did They Know ?
 date: 2026-12-20
+category: PWN
+summary: >-
+  Menelusuri bagaimana fungsi main() menentukan pesan yang ditampilkan kepada
+  pemain.
+difficulty: Medium
 event: Pretest
-tags: [C, Elf, PIE]
+tags:
+  - C
+  - Elf
+  - PIE
 ---
 ## TL;DR
 
@@ -19,7 +25,9 @@ Menelusuri bagaimana fungsi main() menentukan pesan yang ditampilkan kepada pema
 
 Kapan program menampilkan masing-masing pesan hasil?
 
-<!-- Lengkapi dengan hasil pengamatan dan tangkapan layar dari halaman 12–21. -->
+![image.png](/uploads/image.png)
+
+Sehingga akan berdampak pada.
 
 ## Flag
 
