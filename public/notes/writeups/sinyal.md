@@ -1,5 +1,6 @@
 ---
 title: Kenapa rata-rata sensor melonjak?
+summary: Bandingkan rata-rata dan median dengan Python untuk melihat bagaimana satu bacaan sensor memengaruhi ringkasan suhu.
 category: Data
 date: 2026-12-26
 difficulty: Easy

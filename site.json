@@ -1,32 +1,34 @@
 {
   "brand": "Mori",
   "colors": {
-    "background": "#131c17",
-    "ink": "#f6f2e6",
-    "accent": "#f4c66e",
-    "muted": "#adc4b4",
-    "border": "#40574a",
-    "lightBackground": "#f6f2e6",
-    "lightInk": "#131c17",
-    "lightMuted": "#455e50",
-    "lightBorder": "#b2bfae",
-    "lightAccent": "#865210"
+    "background": "#0c1716",
+    "ink": "#f5f4e9",
+    "accent": "#ffb878",
+    "muted": "#a4bbb5",
+    "border": "#344944",
+    "lightBackground": "#f8f7f0",
+    "lightInk": "#102d29",
+    "lightMuted": "#48645f",
+    "lightBorder": "#bdcfc8",
+    "lightAccent": "#a44418"
   },
   "menu": "Menu",
   "close": "Close",
   "light": "Light",
   "dark": "Dark",
   "all": "Semua",
-  "empty": "Tidak ada hasil.",
+  "empty": "Tidak ada hasil. Coba kata kunci lain atau hapus filter.",
   "download": "Unduh Markdown",
-  "search": "Cari judul, event, tag…",
+  "search": "Cari judul, acara, atau tag…",
   "results": "hasil",
   "scroll": "Scroll",
-  "more": "All",
+  "more": "Semua",
+  "skills": ["Linux", "Python", "C", "Java", "Rev"],
   "pages": [
     {
       "slug": "home",
       "title": "Home",
+      "summary": "Portofolio Haekal alias Mori. Temukan proyek web, catatan Linux, dan latihan pemrograman dengan contoh kode yang bisa dicoba.",
       "sections": [
         {
           "kind": "hero",
@@ -55,19 +57,14 @@
         {
           "kind": "text",
           "label": "0x01 / About",
-          "description": "I'm Haekal, This site where i can write everything i d0, and i like to search.",
+          "description": "Aku Haekal, biasa dipanggil Mori. Di sini aku mencatat apa yang kubuat, apa yang gagal, dan apa yang kupelajari.",
           "href": "/about",
-          "skills": [
-            "Linux",
-            "Python",
-            "C",
-            "Java",
-            "Rev"
-          ],
+          "linkLabel": "Tentang Mori",
+          "orbit": true,
           "focus": [
             ["Binary Exploitation", "Heap Exploit · Kernel Exploit"],
-            ["Reverse Engeneering", ".APK · LARP"],
-            ["Cryptografy", "Python · Project"]
+            ["Reverse Engineering", ".APK · LARP"],
+            ["Cryptography", "Python · Project"]
           ]
         },
         {
@@ -95,6 +92,7 @@
     {
       "slug": "writeups",
       "title": "Writeups",
+      "summary": "Catatan dan latihan Mori tentang algoritma, data, Linux, dan pengembangan web. Cari tulisan berdasarkan kategori, judul, acara, atau tag.",
       "sections": [
         {
           "kind": "writeups",
@@ -106,6 +104,7 @@
     {
       "slug": "projects",
       "title": "Projects",
+      "summary": "Proyek web Mori beserta pratinjau, teknologi yang dipakai, dan alasan di balik pilihan desainnya.",
       "sections": [
         {
           "kind": "projects",
@@ -118,6 +117,7 @@
     {
       "slug": "achievements",
       "title": "Record",
+      "summary": "Riwayat proyek dan pencapaian Mori dari tahun ke tahun.",
       "sections": [
         {
           "kind": "achievements",
@@ -135,21 +135,30 @@
           "title": "Mori",
           "label": "0x01 / About",
           "subtitle": "PWN Larper · Jakarta, ID",
-          "description": "Aku suka mengubah ide sederhana menjadi aplikasi web yang nyaman dipakai. Di sini aku menyimpan catatan tentang kode, sistem Linux, dan keputusan desain di balik proyekku.",
-          "items": ["Binary Exploitation", "Linux", "identical"]
+          "description": "Namaku Haekal. Aku suka membuat aplikasi web yang nyaman dipakai dan mengulik Linux. Aku menulis tentang kode, eksperimen, dan keputusan desain di balik proyekku.",
+          "orbit": true,
+          "items": ["Binary Exploitation", "Linux", "Reverse Engineering"]
         }
       ]
     }
   ],
-  "ticker": ["Binary Exploitation", "Reverse Engeneering", "Administration Network", "Trouble Shooting"],
-  "footer": "Wannabe huh?.",
+  "ticker": ["Binary Exploitation", "Reverse Engineering", "Network Administration", "Troubleshooting"],
+  "footer": "Wannabe, huh?",
   "links": [
     {
       "title": "Email",
       "href": "mailto:mhaekalhabiburahman@gmail.com"
+    },
+    {
+      "title": "Instagram",
+      "href": "https://www.instagram.com/h4ekal_hr/"
+    },
+    {
+      "title": "LinkedIn",
+      "href": "https://www.linkedin.com/in/muhamad-haekal-habiburahman/"
     }
   ],
-  "quote": "Seperti berjalan di gurun pasir yang dihari terik, kita tidak akan tau mati kapan.",
+  "quote": "Seperti berjalan di gurun pasir pada hari yang terik, kita tidak pernah tahu kapan kita akan mati.",
   "activity": "Catatan sepanjang tahun.",
   "contact": "Say hi."
 }

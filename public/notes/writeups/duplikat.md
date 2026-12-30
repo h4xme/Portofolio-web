@@ -1,5 +1,6 @@
 ---
 title: Mencari entri ganda di daftar peserta
+summary: Bersihkan ID peserta dan hitung pendaftaran ganda dengan Counter di Python tanpa menggabungkan dua ID yang berbeda.
 category: Data
 date: 2026-12-20
 difficulty: Easy

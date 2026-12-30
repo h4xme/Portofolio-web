@@ -1,5 +1,6 @@
 ---
 title: Menyimpan pilihan tema di browser
+summary: Simpan pilihan tema terang atau gelap dengan localStorage dan pastikan tombol tetap bekerja saat browser membatasi penyimpanan.
 category: Web
 event: JavaScript
 date: 2026-10-02
@@ -17,9 +18,9 @@ Jika browser membatasi penyimpanan, biarkan tombol tetap berfungsi untuk halaman
 
 ## Uji lewat situs ini
 
-1. Tekan tombol Light di navigasi. Di ponsel, buka Menu dahulu.
+1. Jika tema masih gelap, tekan Light di navigasi. Di ponsel, ketuk ikon matahari di sebelah Menu.
 2. Muat ulang halaman ini. Tema terang seharusnya kembali.
-3. Pilih Dark lalu buka halaman Projects. Latar gelap seharusnya tetap aktif.
+3. Pilih Dark atau ikon bulan, lalu buka halaman Projects. Latar gelap seharusnya tetap aktif.
 
 ## Ketika penyimpanan gagal
 

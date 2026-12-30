@@ -9,6 +9,9 @@ Edit `site.json` untuk mengatur identitas, warna, navigasi, teks tombol, kontak,
 - Urutan `pages` menentukan navigasi. Gunakan `menu: false` untuk menyembunyikan tautan dan `hidden: true` untuk menonaktifkan halaman. Pertahankan slug koleksi agar tautan kembali tetap bekerja.
 - Urutan `sections` menentukan isi halaman. Jenis tersedia adalah hero, text, writeups, projects, dan achievements. Bagian bisa diberi `accent`, `hidden`, atau `href`. Untuk daftar, gunakan `layout: "grid"` atau hilangkan untuk baris. Hapus `limit` dari daftar baris untuk menampilkan seluruh koleksi dan pencarian.
 - Pada hero, `facts` berisi label dan nilai. Teks `{time}` mengikuti zona waktu `timezone`. Ganti singkatan WIB secara terpisah jika zona berubah.
+- Bagian Contact dan footer memakai daftar `links` yang sama. Isi `href` dengan `mailto:nama@example.com`, `https://www.instagram.com/username/`, atau `https://www.linkedin.com/in/username/` sesuai akunmu. Kosongkan `href` untuk menyembunyikan satu kontak. Profil sosial tetap tampil tanpa email.
+- Gunakan `orbit: true` pada bagian `text` untuk menampilkan orbit Mori. Daftar `skills` di tingkat atas dipakai bersama oleh beranda dan About. Gunakan nama singkat agar label tetap terbaca di ponsel.
+- Isi `summary` pada halaman atau artikel untuk deskripsi hasil pencarian. Pada proyek, `summary` juga muncul di beranda. Pasangkan `href` dengan `linkLabel` untuk memberi nama tautan proyek.
 
 ## Menulis artikel
 

@@ -15,6 +15,7 @@ export function Motion({ intro }) {
     if (!show) return;
     const navigation = performance.getEntriesByType("navigation")[0];
     if (
+      document.documentElement.hasAttribute("data-internal") ||
       matchMedia(reduced).matches ||
       location.hash ||
       scrollY > 0 ||
@@ -25,6 +26,7 @@ export function Motion({ intro }) {
       setShow(false);
       return;
     }
+    try { sessionStorage.setItem("introSeen", "1"); } catch {}
     const images = Array.from(document.images).filter(
       (img) => img.loading !== "lazy",
     );
@@ -33,7 +35,7 @@ export function Motion({ intro }) {
       ...images.map((img) => img.decode()),
     ]).then(() => setReady(true));
     const skip = () => setShow(false);
-    const timer = setTimeout(skip, 5200);
+    const timer = setTimeout(skip, 3000);
     const events = ["wheel", "touchstart", "keydown", "pointerdown"];
     events.forEach((type) =>
       window.addEventListener(type, skip, { passive: true }),
@@ -57,7 +59,7 @@ export function Motion({ intro }) {
     function sync() {
       lenis?.destroy();
       if (!media.matches)
-        lenis = new Lenis({ autoRaf: true, lerp: 0.101, anchors: true });
+        lenis = new Lenis({ autoRaf: true, lerp: 0.101, anchors: true, allowNestedScroll: true });
     }
     sync();
     media.addEventListener("change", sync);
@@ -82,12 +84,12 @@ export function Motion({ intro }) {
               "--start":
                 (i === 0
                   ? 0
-                  : 1.1 + ((i - 1) * 1.35) / Math.max(1, words.length - 2)) +
+                  : 0.33 + ((i - 1) * 0.82) / Math.max(1, words.length - 2)) +
                 "s",
               "--end":
                 (i === words.length - 1
-                  ? 3.08
-                  : 1.1 + (i * 1.35) / Math.max(1, words.length - 2)) + "s",
+                  ? 1.4
+                  : 0.33 + (i * 0.82) / Math.max(1, words.length - 2)) + "s",
             }}
           >
             {word}
@@ -95,11 +97,7 @@ export function Motion({ intro }) {
         ))}
       </div>
       <div className="dots" />
-      <small className="status">
-        {ready
-          ? "1 / 1 Fonts + eager images settled"
-          : "0 / 1 Loading fonts + images"}
-      </small>
+      <small className="status">{ready ? "Ready" : "Loading…"}</small>
       <small>
         {site.brand} / {intro.introLabel}
       </small>

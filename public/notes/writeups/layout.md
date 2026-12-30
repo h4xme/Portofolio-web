@@ -1,5 +1,6 @@
 ---
 title: Tipografi responsif dengan clamp()
+summary: Atur ukuran judul dengan clamp() di CSS, uji batas minimum dan maksimum, lalu periksa pemenggalan kata pada layar kecil.
 date: 2026-11-08
 category: Web
 difficulty: Easy

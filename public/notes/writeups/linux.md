@@ -1,5 +1,6 @@
 ---
 title: Membaca log dengan journalctl
+summary: Telusuri kegagalan layanan Linux dengan menyaring log berdasarkan nama dan waktu, lalu periksa pesan kesalahan pertama.
 date: 2026-12-12
 category: Linux
 difficulty: Easy

@@ -1,5 +1,6 @@
 ---
 title: Jalan keluar labirin dalam 17 langkah
+summary: Ikuti simulasi BFS langkah demi langkah dan gunakan antrean di Python untuk menemukan jalur terpendek dalam labirin.
 category: Algoritma
 date: 2026-12-28
 difficulty: Medium

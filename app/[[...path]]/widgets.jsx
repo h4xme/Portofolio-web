@@ -1,16 +1,29 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import s from "../../site.json";
 import { maze, explore } from "../../maze.mjs";
+
+const monogram = <path d="M0 22 6 2h5L5 22zm8 0 6-20h5l-6 20zm8 0 6-20h5l3 20h-5l-1.6-10L21 22z" />;
 
 export function Header({ current }) {
   const [light, setLight] = useState(false);
   const [menu, setMenu] = useState(false);
+  const trigger = useRef(null);
+  useEffect(() => {
+    if (!menu) return;
+    function outside(e) {
+      if (!e.target.closest("#nav, .menu")) setMenu(false);
+    }
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
+  }, [menu]);
   const [offset, setOffset] = useState(0);
   useEffect(() => {
-    try {
-      setLight(localStorage.getItem("theme") === "light");
-    } catch {}
+    setLight(document.documentElement.dataset.theme === "light");
     const update = () => setOffset(Math.round(scrollY));
     update();
     window.addEventListener("scroll", update);
@@ -20,22 +33,31 @@ export function Header({ current }) {
     <header
       id="top"
       onKeyDown={(e) => {
-        if (e.key === "Escape") setMenu(false);
+        if (menu && e.key === "Escape") {
+          setMenu(false);
+          trigger.current.focus();
+        }
       }}
     >
       <a className="brand" href="/">
-        {s.logo && <img width="32" src={s.logo} alt="" />}
+        {s.logo ? (
+          <img width="32" src={s.logo} alt="" />
+        ) : (
+          <svg aria-hidden="true" width="30" height="24" viewBox="0 0 30 24" fill="currentColor">
+            {monogram}
+          </svg>
+        )}
         {s.brand}
       </a>
       <button
-        className="menu"
+        className="menu" ref={trigger}
         aria-expanded={menu}
         aria-controls="nav"
         onClick={() => setMenu(!menu)}
       >
         {menu ? s.close : s.menu}
       </button>
-      <nav id="nav" className={menu ? "open" : ""}>
+      <nav id="nav" aria-label="Navigasi utama" className={menu ? "open" : ""}>
         {s.pages
           .filter((p) => p.slug !== "home" && !p.hidden && p.menu !== false)
           .map((p) => (
@@ -47,20 +69,41 @@ export function Header({ current }) {
               {p.title}
             </a>
           ))}
-        <code>0x{offset.toString(16).padStart(4, "0")}</code>
-        <button
-          className="theme"
-          aria-pressed={light}
-          onClick={() => {
-            setLight(!light);
-            try {
-              localStorage.setItem("theme", light ? "dark" : "light");
-            } catch {}
-          }}
-        >
-          {light ? s.dark : s.light}
-        </button>
+        <code aria-hidden="true">0x{offset.toString(16).padStart(4, "0")}</code>
       </nav>
+      <button
+        className="theme"
+        aria-label={light ? s.dark : s.light}
+        onClick={() => {
+          const theme = light ? "dark" : "light";
+          document.documentElement.dataset.theme = theme;
+          setLight(!light);
+          try {
+            localStorage.setItem("theme", theme);
+          } catch {}
+        }}
+      >
+        <svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        >
+          {light ? (
+            <path d="M21 13A9 9 0 1 1 11 3a8 8 0 0 0 10 10Z" />
+          ) : (
+            <>
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19" />
+            </>
+          )}
+        </svg>
+        <span>{light ? s.dark : s.light}</span>
+      </button>
     </header>
   );
 }
@@ -91,7 +134,32 @@ function Roll({ value, previous }) {
   );
 }
 
-export function Hero({ block: b, next }) {
+const coil = (
+  <svg className="coil" viewBox="-210 -210 420 420" fill="none" aria-hidden="true">
+    <path stroke="var(--muted)" d="M-205-200h10m-5-5v10M195-200h10m-5-5v10M-205 200h10m-5-5v10M195 200h10m-5-5v10" />
+    <g className="nucleus">
+      <circle r="36" stroke="var(--mint)" strokeDasharray="2 6" />
+      <circle cx="36" r="3.5" fill="var(--accent)" />
+      <path fill="var(--ink)" d="M0-23Q2-2 23 0Q2 2 0 23Q-2 2-23 0Q-2-2 0-23" />
+    </g>
+    {Array.from({ length: 108 }, (_, i) => {
+      const phase = (i / 108) * Math.PI * 6;
+      const tone = Math.round(50 + 50 * Math.sin(phase));
+      return (
+        <ellipse
+          key={i}
+          cx="116"
+          rx="78"
+          ry="42"
+          transform={`rotate(${(i * 360) / 108}) rotate(${i * 5} 116 0)`}
+          stroke={`color-mix(in srgb, var(--mint) ${tone}%, var(--accent))`}
+        />
+      );
+    })}
+  </svg>
+);
+
+export function Hero({ block: b, next, hasContact }) {
   const [index, setIndex] = useState(0);
   const [[last, clock], setClock] = useState(["--:--:--", "--:--:--"]);
   useEffect(() => {
@@ -157,30 +225,51 @@ export function Hero({ block: b, next }) {
           ))}
         </dl>
       </div>
-      <h1 aria-label={[b.title, b.subtitle].join(" ")}>
-        <strong aria-hidden="true">
-          <Letters text={b.title} />
-        </strong>
-        <span aria-hidden="true">
-          <Letters text={b.subtitle} />
-        </span>
-      </h1>
+      <div className="hero-art">
+        <h1 aria-label={[b.title, b.subtitle].join(" ")}>
+          <strong aria-hidden="true">
+            <Letters text={b.title} />
+          </strong>
+          <span aria-hidden="true">
+            <Letters text={b.subtitle} />
+          </span>
+        </h1>
+        {coil}
+      </div>
       <div className="baseline">
         <span>{b.description}</span>
+        <a href="/projects">Projects ↗</a>
+        {hasContact && <a href="#contact">Contact ↓</a>}
         {next && <a href={next}>{s.scroll} ↓</a>}
       </div>
     </>
   );
 }
 
+const dateFormat = new Intl.DateTimeFormat("id-ID", {
+  day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+});
+
 export function Archive({ rows, block }) {
   const [filter, set] = useState("");
   const [query, search] = useState("");
   useEffect(() => {
     if (block.limit || block.layout === "grid") return;
-    const selected = new URLSearchParams(location.search).get("category");
+    const params = new URLSearchParams(location.search);
+    const selected = params.get("category");
     if (selected && rows.some((r) => r.category === selected)) set(selected);
+    search(params.get("q") || "");
   }, [rows, block]);
+  function update(category, q) {
+    set(category);
+    search(q);
+    const url = new URL(location.href);
+    for (const [key, value] of Object.entries({ category, q })) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    history.replaceState(history.state, "", url);
+  }
   const visible = rows
     .filter(
       (e) =>
@@ -207,9 +296,9 @@ export function Archive({ rows, block }) {
               <h3>{e.title}</h3>
               <p>{e.summary}</p>
               <small>{e.tags?.join(" · ")}</small>
-              <span>View details　↗</span>
+              <span>Lihat proyek　↗</span>
             </div>
-            {e.cover && <img src={e.cover} alt={e.alt || ""} />}
+            {e.cover && <img loading="lazy" src={e.cover} alt={e.alt || ""} />}
           </a>
         ))}
       </div>
@@ -245,7 +334,7 @@ export function Archive({ rows, block }) {
                 <strong>{e.title}</strong>
                 <small>{e.category}</small>
                 <small>{e.event}</small>
-                <time>{e.date}</time>
+                <time dateTime={e.date}>{dateFormat.format(new Date(e.date))}</time>
               </a>
             ))}
           </div>
@@ -261,7 +350,7 @@ export function Archive({ rows, block }) {
               <button
                 key={c}
                 aria-pressed={filter === c}
-                onClick={() => set(c)}
+                onClick={() => update(c, query)}
               >
                 {c || s.all}
               </button>
@@ -271,9 +360,10 @@ export function Archive({ rows, block }) {
               placeholder={s.search}
               aria-label={s.search}
               value={query}
-              onChange={(e) => search(e.target.value)}
+              onChange={(e) => update(filter, e.target.value)}
             />
           </div>
+          {(query || filter) && <button className="reset" onClick={() => update("", "")}>Hapus filter ×</button>}
           <small role="status">
             {visible.length} {s.results}
           </small>
@@ -294,14 +384,7 @@ export function Archive({ rows, block }) {
                 {[e.category, e.difficulty].filter(Boolean).join(" · ")}
               </small>
               <small>{e.event}</small>
-              <time dateTime={e.date}>
-                {new Date(e.date).toLocaleDateString("en-US", {
-                  month: "short",
-                  day: "2-digit",
-                  year: "numeric",
-                  timeZone: "UTC",
-                })}
-              </time>
+              <time dateTime={e.date}>{dateFormat.format(new Date(e.date))}</time>
             </a>
           </div>
         ))}
@@ -376,24 +459,87 @@ export function Maze() {
   );
 }
 
+const planet = (
+  <svg aria-hidden="true" viewBox="-220 -220 440 440" fill="none" stroke="var(--mint)">
+    <g stroke="var(--border)">
+      <path d="M-210 0H210M0-210V210" strokeDasharray="3 6" />
+      <circle r="168" />
+      <circle r="121" strokeDasharray="2 6" />
+    </g>
+    <circle className="dial" r="187" strokeDasharray="1 5" strokeWidth="6" opacity=".5" />
+    <path d="M-208-202h12m-6-6v12M196-202h12m-6-6v12M-208 202h12m-6-6v12" />
+    <g fill="var(--ink)" stroke="none">
+      {["-106 -79", "94 -111", "115 74", "-128 39"].map(point => (
+        <path key={point} transform={`translate(${point})`} d="M0-9Q1-1 9 0Q1 1 0 9Q-1 1-9 0Q-1-1 0-9" />
+      ))}
+    </g>
+    <g transform="rotate(32)">
+      <ellipse rx="136" ry="43" strokeDasharray="4 5" opacity=".65" />
+      <ellipse className="satellite" rx="136" ry="43" pathLength="1000" />
+    </g>
+    <g transform="rotate(-26)">
+      <ellipse rx="144" ry="58" stroke="var(--accent)" strokeWidth="1.7" />
+      <ellipse className="satellite amber" rx="144" ry="58" pathLength="1000" />
+      <circle r="83" fill="var(--cool)" />
+      {Array.from({ length: 11 }, (_, i) => (
+        <ellipse key={i} rx={(83 * Math.sin((i + 1) * Math.PI / 24)).toFixed(2)} ry="83" opacity=".8" />
+      ))}
+      {Array.from({ length: 15 }, (_, i) => {
+        const y = (i - 7) * 11;
+        const x = Math.sqrt(83 ** 2 - y ** 2);
+        return <path key={y} d={`M-${x} ${y} Q0 ${y + x / 3} ${x} ${y}`} opacity=".8" />;
+      })}
+      <path d="M-144 0a144 58 0 0 0 288 0" stroke="var(--background)" strokeWidth="6" />
+      <path d="M-144 0a144 58 0 0 0 288 0" stroke="var(--accent)" strokeWidth="2" />
+      <path className="satellite amber" d="M144 0a144 58 0 0 1-288 0" pathLength="500" />
+    </g>
+    <circle r="44" fill="var(--background)" strokeWidth="2" />
+    <g fill="var(--mint)" stroke="none" transform="scale(1.7) translate(-15 -12)">{monogram}</g>
+  </svg>
+);
+
+export function Orbit({ skills = s.skills }) {
+  const [paused, pause] = useState(false);
+  const label = paused ? "Jalankan orbit" : "Jeda orbit";
+  return (
+    <div className="orbit" data-paused={paused}>
+      {planet}
+      {skills.map((skill, i) => (
+        <small key={skill} style={{ "--angle": (360 * i / skills.length - 90) + "deg" }}>
+          {skill}
+        </small>
+      ))}
+      <button aria-label={label} title={label} onClick={() => pause(!paused)}>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <path d={paused ? "M4 2 14 8 4 14Z" : "M4 2h3v12H4zm5 0h3v12H9z"} />
+        </svg>
+      </button>
+    </div>
+  );
+}
+
 export function Focus({ items }) {
   const [active, set] = useState(0);
   return (
-    <div className="focus" onMouseLeave={() => set(0)}>
+    <div className="focus">
       {items.map(([title, detail], i) => (
         <button
           key={title}
-          onMouseEnter={() => set(i)}
-          onFocus={() => set(i)}
-          onClick={() => set(i)}
-          aria-pressed={active === i}
+          onClick={() => set(active === i ? -1 : i)}
+          aria-expanded={active === i}
         >
           <small>
-            0{i + 1} {active === i && " Main focus"}
+            0{i + 1} {active === i ? " −" : " +"}
           </small>
-          <b aria-hidden="true">{["⌨", "▤", "◫"][i]}</b>
+          <svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+            <path d={[
+              "M2 4h20v16H2zM6 9l3 3-3 3m6 0h6",
+              "M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5",
+              "M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3",
+            ][i]} />
+          </svg>
           <strong>{title}</strong>
-          <small>{detail}</small>
+          {active === i && <small>{detail}</small>}
         </button>
       ))}
     </div>
@@ -439,43 +585,96 @@ export function Activity({ entries }) {
             />
           ))}
         </div>
-        <a href={"/" + kind}>All {kind} ↗</a>
+        <a href={"/" + kind}>Lihat semua {kind} ↗</a>
       </div>
     </section>
   );
 }
-export function Contact() {
-  const email = s.links
-    .find((l) => l.href.startsWith("mailto:"))
-    ?.href.slice(7);
+export function CopyEmail({ email }) {
   const [copied, set] = useState(false);
-  if (!email) return null;
+  useEffect(() => {
+    if (!copied) return;
+    const timer = setTimeout(() => set(false), 2000);
+    return () => clearTimeout(timer);
+  }, [copied]);
   return (
-    <section className="contact">
-      <div>
-        <small>
-          <b>0x06</b> / Contact
-        </small>
-        <h2>{s.contact}</h2>
+    <button
+      aria-live="polite"
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(email);
+          set(true);
+        } catch {
+          window.prompt("Email", email);
+        }
+      }}
+    >
+      {copied ? "Tersalin ✓" : "Salin alamat email"}
+    </button>
+  );
+}
+
+export function Reader({ headings, minutes, children }) {
+  const [focus, setFocus] = useState(false);
+  const [current, select] = useState("");
+  const showIndex = minutes && headings.length > 0;
+  useEffect(() => {
+    if (!showIndex) return;
+    const sections = headings.map(h => document.getElementById(h.id));
+    let threshold;
+    function track() {
+      select(sections.findLast(el => el.getBoundingClientRect().top <= threshold)?.id || "");
+    }
+    function measure() {
+      threshold = parseFloat(getComputedStyle(sections[0]).scrollMarginTop) + 2;
+      track();
+    }
+    measure();
+    window.addEventListener("resize", measure);
+    window.addEventListener("scroll", track);
+    return () => {
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("scroll", track);
+    };
+  }, [headings, showIndex, focus]);
+
+  async function copy(e) {
+    const button = e.target.closest(".codebar button");
+    if (!button) return;
+    const code = button.closest(".snippet").querySelector("code").textContent;
+    try {
+      await navigator.clipboard.writeText(code);
+      button.textContent = "Tersalin ✓";
+      setTimeout(() => { button.textContent = "Salin kode"; }, 1800);
+    } catch {
+      window.prompt("Salin kode", code);
+    }
+  }
+  return (
+    <div className="reader" data-focus={focus} onClick={copy}>
+      {minutes && (
+        <div className="read-tools">
+          <small>{minutes} menit baca</small>
+          <button aria-pressed={focus} onClick={() => setFocus(!focus)}>
+            {focus ? "Keluar fokus" : "Mode fokus"}
+          </button>
+          <a href="#section-0" aria-label="Ke awal tulisan">↑</a>
+        </div>
+      )}
+      <div className="read-body">
+        {showIndex && (
+          <details className="contents" open>
+            <summary>Daftar isi</summary>
+            {headings.map(h => (
+              <a key={h.id} href={"#" + h.id} data-level={h.level}
+                aria-current={h.id === current ? "location" : undefined}>
+                {h.title}
+              </a>
+            ))}
+          </details>
+        )}
+        {children}
       </div>
-      <div className="message">
-        <strong>{s.brand}</strong>
-        <p>Halo! 👋</p>
-        <a href={"mailto:" + email}>Open email ↗</a>
-        <button
-          onClick={async () => {
-            try {
-              await navigator.clipboard.writeText(email);
-              set(true);
-            } catch {
-              window.prompt("Email", email);
-            }
-          }}
-        >
-          {copied ? "Copied" : "Copy email address"}
-        </button>
-        <small>{email}</small>
-      </div>
-    </section>
+    </div>
   );
 }
