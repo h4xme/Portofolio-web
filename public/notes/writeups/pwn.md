@@ -103,9 +103,9 @@ Dari sini sebenernya kita harus masih \\n / enter buat cari flagnya. but here yo
 
 ![image.png](/uploads/image-10.png)
 
-## Flag
+`Flag`
 
-### `LKS{Pie_Enable_Not_Make_Us_Safe?_c7e57a237158}`
+`LKS{Pie_Enable_Not_Make_Us_Safe?_c7e57a237158}`
 
 **Pustaka:**
 
