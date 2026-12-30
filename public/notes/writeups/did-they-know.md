@@ -16,16 +16,23 @@ tags:
 
 ## TL;DR
 
-Dynamic analysis dan kelar saja sudha.
+- Attack idea: Menerapkan logic bypass yang tepat sesuai challange.
+- Vulnerable: Stack Buffer Overflow, command injection
+- Core Payload: memanfaatkan variable template untuk masuk ke judgement()
+- First of All: Pakai variable template yang tepat untuk melewati same
 
 ## Files included
 
 - `main` merupakan berkas ELF 64-bit dengan PIE dan NX aktif, tanpa stack canary.
 - `Main.c` berisi kode sumber program.
+- `Gift.txt` (it sounds like, “There’s Nothing We Can Do….”)
+  ![image.png](/uploads/image-14.png)
 
 ## Walkthrough
 
-Kapan program menampilkan masing-masing pesan hasil?
+### 1) recon
+
+Karena terdapat `main.c`, jadi lebih enak karena baca source codenya langsung
 
 ![image.png](/uploads/image.png)
 
