@@ -24,6 +24,13 @@
   "scroll": "Scroll",
   "more": "Semua",
   "skills": ["Linux", "Python", "C", "Java", "Rev"],
+  "about": {
+    "title": "Mori",
+    "label": "0x01 / About",
+    "subtitle": "PWN Larper · Jakarta, ID",
+    "description": "binary number enthusiasts ",
+    "items": ["Binary Exploitation", "Linux", "Reverse Engineering"]
+  },
   "pages": [
     {
       "slug": "home",
@@ -125,12 +132,7 @@
       "sections": [
         {
           "kind": "text",
-          "title": "Mori",
-          "label": "0x01 / About",
-          "subtitle": "PWN Larper · Jakarta, ID",
-          "description": "binary number enthusiasts ",
-          "orbit": true,
-          "items": ["Binary Exploitation", "Linux", "Reverse Engineering"]
+          "orbit": true
         }
       ]
     }

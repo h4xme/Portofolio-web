@@ -2,8 +2,13 @@ import { readFileSync, readdirSync } from "node:fs";
 import { parse } from "yaml";
 import hljs from "highlight.js";
 import MarkdownIt from "markdown-it";
-import site from "./site.json" with { type: "json" };
-export { site };
+import config from "./site.json" with { type: "json" };
+export const site = {
+  ...config,
+  pages: config.pages.map(page => page.slug === "about"
+    ? { ...page, sections: page.sections.map(section => ({ ...section, ...config.about })) }
+    : page),
+};
 export const kinds = ["writeups", "projects", "achievements"];
 const markdown = new MarkdownIt({
   html: false,

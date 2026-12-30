@@ -2,6 +2,15 @@
 
 Gunakan Node.js 24. Jalankan `npm ci` untuk instalasi bersih, lalu `npm run dev` dan buka http://localhost:3000. Untuk produksi jalankan `npm test`, `npm run build`, dan `npm start`.
 
+## Menulis tanpa terminal
+
+Setelah `.pages.yml` ada di GitHub, masuk ke [Pages CMS](https://app.pagescms.org/) dengan GitHub. Beri akses hanya ke `h4xme/h4xme.github.io`. Pilih repositori itu dan branch `main`.
+
+- Buka Writeups, Projects atau Achievements. Buat entri atau pilih artikel lama. Isi judul, tanggal dan isi. Cek blok kode dan gambar sebelum menyimpan. Nama file dibuat dari judul, gunakan huruf Latin dan angka agar slug valid.
+- Buka Pengaturan situs untuk mengubah About Me, kontak publik, keahlian atau teks berjalan. Biarkan opsi merge aktif agar konfigurasi halaman di luar formulir tetap tersimpan.
+- Unggah PNG, JPG, JPEG atau WebP hingga 5 MB. Hapus metadata lokasi dan sensor informasi pribadi sebelum mengunggah. Media di `public/uploads` bisa diakses meski belum dipasang di artikel.
+- Simpan di `main` untuk memicu publikasi. Pantau proses di GitHub Actions. Anggap semua yang disimpan sebagai data publik, termasuk riwayat revisi. Jangan masukkan token, kredensial, data pribadi atau draf rahasia.
+
 ## Mengubah situs
 
 Edit `site.json` untuk mengatur identitas, warna, navigasi, teks tombol, kontak, ticker, dan urutan halaman. Periksa kontak dan lokasi di halaman About sebelum publikasi.

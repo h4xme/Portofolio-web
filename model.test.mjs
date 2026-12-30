@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { parse } from "yaml";
+import { existsSync, readFileSync } from "node:fs";
 import { site as defaults, entries, resolve, safeLink, contactLinks } from "./model.mjs";
 const samples = entries();
 test("navigation, details and unpublished routes", () => {
@@ -80,4 +81,19 @@ test("reading links, local images and escaped code", () => {
   assert.match(note.html, /hljs-keyword/);
   assert.match(note.html, /&lt;script&gt;/);
   assert.equal(note.minutes, 1);
+});
+
+test("Pages CMS preserves site settings and matches published collections", () => {
+  const cms = parse(readFileSync(".pages.yml", "utf8"));
+  assert.equal(cms.settings.content.merge, true);
+  assert.equal(cms.media.input, "public/uploads");
+  assert.equal(cms.media.output, "/uploads");
+  for (const entry of samples) {
+    const collection = cms.content.find(c => c.name === entry.kind);
+    assert.equal(collection.path, "public/notes/" + entry.kind);
+    for (const name of ["title", "date", "body"])
+      assert.ok(collection.fields.find(f => f.name === name)?.required);
+  }
+  const section = resolve(defaults, samples, ["about"]).sections[0];
+  assert.equal(section.description, defaults.about.description);
 });
