@@ -9,10 +9,10 @@ difficulty: Medium
 event: Pretest
 tags:
   - C
-  - Elf
-  - PIE
+  - Dynamic Analysis
+  - Memory
 ---
-![image.png](/uploads/image-11.png)
+![image.png](/uploads/image-12.png)
 
 ## TL;DR
 
