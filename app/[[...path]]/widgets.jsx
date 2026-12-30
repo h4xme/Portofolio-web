@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { memo, useId, useState, useEffect, useRef } from "react";
 import s from "../../site.json";
 import { maze, explore } from "../../maze.mjs";
 
@@ -125,108 +125,115 @@ function Letters({ text = "" }) {
   });
 }
 
-// Keep the outgoing value visible while the next one rolls up.
-function Roll({ value, previous }) {
+// One loop fits 136 bits, the UTF-8 length of “Mori Binary Lover”.
+const knotLanes = [
+  [25, 285, "M-30 33 C22 44 81 24 109 -6 133 -32 134 -59 124 -74 116 -87 95 -97 67 -92"],
+  [31, 356, "M-33 51 C25 61 89 41 121 5 149 -24 154 -60 138 -83 124 -105 91 -117 53 -107"],
+  [37, 427, "M-33 68 C29 79 97 57 134 17 166 -16 173 -61 153 -92 132 -125 84 -137 38 -120"],
+  [43, 496, "M-31 86 C35 96 106 73 146 29 182 -8 193 -62 167 -102 139 -146 75 -156 21 -132"],
+];
+
+const BinaryKnot = memo(function BinaryKnot({ title }) {
+  const id = useId();
+  const gradient = `url(#${id})`;
+  const bits = Array.from(new TextEncoder().encode(title), (byte) =>
+    byte.toString(2).padStart(8, "0"),
+  ).join("");
+  let offset = 0;
   return (
-    <i key={value} data-before={previous}>
-      {value}
-    </i>
+    <svg className="binary-knot" viewBox="-210 -210 420 420" fill="none" aria-hidden="true">
+      <defs>
+        <radialGradient
+          id={id}
+          gradientUnits="userSpaceOnUse"
+          r="123"
+          cx="0"
+          cy="0"
+          gradientTransform="translate(76 60) rotate(25) scale(1 1.52)"
+        >
+          <stop stopColor="var(--ink)" />
+          <stop offset=".21" stopColor="var(--accent)" />
+          <stop offset=".43" stopColor="var(--accent)" />
+          <stop offset=".71" stopColor="var(--mint)" />
+          <stop offset="1" stopColor="var(--mint)" stopOpacity=".47" />
+        </radialGradient>
+        <g id={id + "-loop"}>
+          {knotLanes.map(([count, length, d], i) => {
+            const digits = Array.from({ length: count }, () => bits[offset++ % bits.length]).join("");
+            return (
+              <g key={i}>
+                <path id={id + i} d={d} />
+                <text fill={gradient} dy="5.8" textLength={length} lengthAdjust="spacingAndGlyphs">
+                  <textPath href={"#" + id + i} startOffset="50%" textAnchor="middle">
+                    {digits}
+                  </textPath>
+                </text>
+              </g>
+            );
+          })}
+          <g stroke={gradient}>
+            <path d="M-31 24 C19 35 77 16 102 -13 124 -37 123 -58 116 -69 110 -78 95 -87 69 -83 M-32 95 C37 105 111 81 153 35 191 -4 204 -63 175 -107 142 -159 67 -167 8 -137" />
+            <path opacity=".75" d="M-30 20 C19 31 75 13 99 -15 120 -38 119 -58 113 -67 108 -74 95 -83 72 -80 M-30 99 C39 108 113 84 156 38 194 -2 208 -63 178 -109 143 -164 65 -171 4 -139" />
+            <path opacity=".5" strokeDasharray="2.5 4" d="M-29 17 C19 27 74 9 97 -18 117 -40 115 -58 110 -65 106 -71 96 -78 75 -77 M-29 102 C41 111 115 87 158 40 198 0 212 -64 181 -111 144 -168 62 -174 1 -141" />
+          </g>
+          <circle cx="172" cy="17" r="3.4" fill="var(--ink)" stroke="var(--background)" />
+          <circle cx="28" cy="21" r="2.5" fill="var(--accent)" stroke="var(--background)" />
+        </g>
+      </defs>
+      <path stroke="var(--muted)" d="M-205-200h10m-5-5v10M195-200h10m-5-5v10M-205 200h10m-5-5v10M195 200h10m-5-5v10" />
+      <path fill="var(--ink)" d="M0-14Q1-1 14 0Q1 1 0 14Q-1 1-14 0Q-1-1 0-14" />
+      <g className="loops">
+        <g transform="rotate(-18) scale(.955)">
+          {[0, 120, 240].map((angle) => (
+            <use key={angle} href={"#" + id + "-loop"} transform={`rotate(${angle})`} />
+          ))}
+        </g>
+      </g>
+    </svg>
+  );
+});
+
+function Terminal() {
+  const [replay, setReplay] = useState(0);
+  return (
+    <div className="terminal">
+      <div key={replay} style={replay ? { "--delay": "0s" } : undefined}>
+        <span><b>$</b> whoami</span>
+        <span><b>&gt;</b> Haekal</span>
+        <span><b>$</b> cat interests.txt</span>
+        <span><b>&gt;</b> PWN · Reverse Engineering · Crypto</span>
+      </div>
+      <button type="button" aria-label="Putar ulang animasi terminal" onClick={() => setReplay(replay + 1)}>↻</button>
+    </div>
   );
 }
 
-const coil = (
-  <svg className="coil" viewBox="-210 -210 420 420" fill="none" aria-hidden="true">
-    <path stroke="var(--muted)" d="M-205-200h10m-5-5v10M195-200h10m-5-5v10M-205 200h10m-5-5v10M195 200h10m-5-5v10" />
-    <g className="nucleus">
-      <circle r="36" stroke="var(--mint)" strokeDasharray="2 6" />
-      <circle cx="36" r="3.5" fill="var(--accent)" />
-      <path fill="var(--ink)" d="M0-23Q2-2 23 0Q2 2 0 23Q-2 2-23 0Q-2-2 0-23" />
-    </g>
-    {Array.from({ length: 108 }, (_, i) => {
-      const phase = (i / 108) * Math.PI * 6;
-      const tone = Math.round(50 + 50 * Math.sin(phase));
-      return (
-        <ellipse
-          key={i}
-          cx="116"
-          rx="78"
-          ry="42"
-          transform={`rotate(${(i * 360) / 108}) rotate(${i * 5} 116 0)`}
-          stroke={`color-mix(in srgb, var(--mint) ${tone}%, var(--accent))`}
-        />
-      );
-    })}
-  </svg>
-);
-
 export function Hero({ block: b, next, hasContact }) {
+  const title = [b.title, b.subtitle].join(" ");
+  const greetings = b.greetings ?? [];
   const [index, setIndex] = useState(0);
-  const [[last, clock], setClock] = useState(["--:--:--", "--:--:--"]);
   useEffect(() => {
-    const fmt = new Intl.DateTimeFormat("en-GB", {
-      timeZone: b.timezone,
-      timeStyle: "medium",
-    });
-    const tick = () => {
-      const now = fmt.format(new Date());
-      setClock(([, current]) => [current, now]);
-    };
-    tick();
-    const timer = setInterval(tick, 1000);
-    const rotate =
-      b.greetings?.length > 1 &&
-      !matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? setInterval(() => setIndex((n) => n + 1), 2600)
-        : null;
-    return () => {
-      clearInterval(timer);
-      clearInterval(rotate);
-    };
-  }, [b]);
+    if (greetings.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const rotate = setInterval(() => setIndex((n) => n + 1), 2600);
+    return () => clearInterval(rotate);
+  }, [greetings.length]);
   return (
     <>
       <div className="intro">
         <div>
           <div className="hello">
-            {b.greetings?.length > 0 && (
-              <Roll
-                value={b.greetings[index % b.greetings.length]}
-                previous={
-                  index
-                    ? b.greetings[(index - 1) % b.greetings.length]
-                    : undefined
-                }
-              />
+            {greetings.length > 0 && (
+              <i key={index} data-before={index ? greetings[(index - 1) % greetings.length] : undefined}>
+                {greetings[index % greetings.length]}
+              </i>
             )}
           </div>
           <small>{b.label}</small>
         </div>
-        <dl>
-          {Object.entries(b.facts || {}).map(([k, v]) => (
-            <div key={k}>
-              <dt>{k}</dt>
-              <dd>
-                {v.includes("{time}") ? (
-                  <time aria-label={v.replace("{time}", clock)}>
-                    {[...v.replace("{time}", clock)].map((c, i) => (
-                      <span key={i} aria-hidden="true">
-                        <Roll
-                          value={c}
-                          previous={v.replace("{time}", last)[i]}
-                        />
-                      </span>
-                    ))}
-                  </time>
-                ) : (
-                  v
-                )}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <Terminal />
       </div>
       <div className="hero-art">
-        <h1 aria-label={[b.title, b.subtitle].join(" ")}>
+        <h1 aria-label={title}>
           <strong aria-hidden="true">
             <Letters text={b.title} />
           </strong>
@@ -234,7 +241,7 @@ export function Hero({ block: b, next, hasContact }) {
             <Letters text={b.subtitle} />
           </span>
         </h1>
-        {coil}
+        <BinaryKnot title={title} />
       </div>
       <div className="baseline">
         <span>{b.description}</span>

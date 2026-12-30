@@ -81,8 +81,6 @@ b {
   font-weight: inherit;
 }
 small,
-dt,
-dd,
 button,
 time,
 .caption,
@@ -94,7 +92,6 @@ time,
 }
 small,
 time,
-dt,
 nav,
 .baseline a {
   color: var(--muted);
@@ -104,8 +101,7 @@ nav,
 .intro,
 .baseline,
 .caption,
-.filters,
-dl div {
+.filters {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -213,16 +209,18 @@ section.hero {
   margin: auto 0;
   padding: 3svh 0;
 }
-.coil {
+.binary-knot {
   flex: none;
   width: min(33vw, 54svh);
+  font: 700 16px monospace;
+  user-select: none;
   --grid: color-mix(in srgb, var(--border) 38%, transparent);
   background:
     linear-gradient(var(--grid) 1px, transparent 1px) center / 12% 12%,
     linear-gradient(90deg, var(--grid) 1px, transparent 1px) center / 12% 12%;
 }
 .intro {
-  align-items: end;
+  gap: 16px;
 }
 .hello {
   font-size: 38px;
@@ -231,24 +229,60 @@ section.hero {
   font-weight: 550;
   margin-bottom: 6px;
 }
-dl,
-dd,
+.terminal {
+  position: relative;
+  border-left: 2px solid var(--border);
+  padding-left: 16px;
+  font: 13px/1.65 ui-monospace, monospace;
+}
+.terminal span {
+  display: block;
+  width: fit-content;
+  color: var(--mint);
+}
+.terminal span:nth-child(even) { color: var(--ink); }
+.terminal span:last-child::after {
+  content: "";
+  display: inline-block;
+  width: .6em;
+  height: 1em;
+  margin-left: .5em;
+  background: var(--mint);
+  vertical-align: middle;
+}
+.terminal button {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 40px;
+  height: 40px;
+  font-size: 19px;
+  color: var(--muted);
+}
+.terminal button:hover { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) {
+  .terminal button { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .terminal span {
+    animation: type-command .45s steps(8) calc(var(--delay) + .45s) backwards;
+  }
+  .terminal span:nth-child(2) { animation: lift .2s calc(var(--delay) + 1s) backwards; }
+  .terminal span:nth-child(3) { animation: type-command 1s steps(19) calc(var(--delay) + 1.4s) backwards; }
+  .terminal span:last-child { animation: lift .2s calc(var(--delay) + 2.5s) backwards; }
+  .terminal span:last-child::after { animation: blink 1s steps(2, jump-none) infinite; }
+}
+@keyframes type-command {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes blink {
+  to { opacity: 0; }
+}
 h1,
 h2,
 p {
   margin: 0;
-}
-dl div {
-  gap: 24px;
-  line-height: 1.8;
-}
-dt,
-dd {
-  line-height: 20.5px;
-}
-dl div:last-child dd:before {
-  content: "● ";
-  color: var(--mint);
 }
 h1,
 h2,
@@ -348,8 +382,8 @@ h3 {
   .illustration {
     animation: lift 0.95s 0.12s var(--ease) backwards;
   }
-  .nucleus {
-    animation: spin 32s linear infinite;
+  .binary-knot .loops {
+    animation: spin 100s linear infinite;
   }
 }
 @keyframes spin {
@@ -582,7 +616,6 @@ article code {
     padding-block: 72px;
   }
   .intro {
-    align-items: start;
     gap: 10px;
   }
   .intro > div {
@@ -591,21 +624,16 @@ article code {
   .hello {
     font-size: min(5vw, 30px);
   }
-  dl div {
-    gap: 10px;
-  }
-  dt,
-  dd,
-  .hero time {
-    font-size: clamp(11px, 2.8vw, 12px);
-    letter-spacing: 0.04em;
-    line-height: 1.8;
+  .terminal {
+    max-width: 63%;
+    padding-left: 10px;
+    font-size: clamp(11px, 2.8vw, 13px);
   }
   .hero-art {
     flex-direction: column-reverse;
     gap: 4svh;
   }
-  .coil {
+  .binary-knot {
     width: min(76vw, 39svh);
     stroke-width: 1.35;
   }
@@ -766,7 +794,8 @@ html.lenis {
     --ease: cubic-bezier(0.2, 0.78, 0.18, 1);
     --delay: 0s;
   }
-  html:not([data-internal]) .portfolio:has(.splash) {
+  html:not([data-internal]) .portfolio:has(.splash),
+  html:not([data-internal]) .terminal {
     --delay: 1.65s;
   }
   html:not([data-internal]) .splash {
@@ -831,7 +860,7 @@ html.lenis {
     animation: lift 0.25s var(--ease) both;
   }
   .hero .intro,
-  .coil,
+  .binary-knot,
   .baseline {
     animation: lift 0.7s var(--delay) var(--ease) backwards;
   }
@@ -1013,19 +1042,6 @@ html.lenis {
 .hero i {
   display: inline-block;
   font-style: normal;
-}
-.hero time {
-  color: inherit;
-  letter-spacing: inherit;
-  white-space: pre;
-}
-.hero time span {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-}
-.hero time i {
-  display: block;
 }
 .profile,
 .contact {
@@ -1381,21 +1397,15 @@ blockquote .reading {
     animation-duration: 0.98s;
     animation-delay: calc(var(--delay) + 0.22s + 0.017s * var(--char));
   }
-  .hero i[data-before]::before {
+  .hello i[data-before]::before {
     content: attr(data-before);
     position: absolute;
     left: 0;
     bottom: 100%;
     height: 100%;
   }
-  .hero time i[data-before] {
-    animation: roll 0.45s cubic-bezier(0.7, 0, 0.2, 1);
-  }
   .hello i[data-before] {
     animation: roll 0.7s cubic-bezier(0.7, 0, 0.2, 1);
-  }
-  dl div:last-child dd::before {
-    animation: pulse 1s cubic-bezier(0, 0, 0.2, 1) infinite;
   }
 
   .focus button,
@@ -1416,12 +1426,6 @@ blockquote .reading {
       forwards;
   }
 }
-@keyframes pulse {
-  75%,
-  100% {
-    text-shadow: 0 0 10px var(--mint);
-  }
-}
 @keyframes roll {
   from {
     transform: translateY(100%);
@@ -1435,9 +1439,6 @@ blockquote .reading {
   position: relative;
   line-height: 1.2;
   font-style: normal;
-}
-.hero time i {
-  position: relative;
 }
 @keyframes letters {
   from {
@@ -1546,14 +1547,6 @@ blockquote .reading {
   }
 }
 
-@media (min-width: 761px) {
-  .hero dl {
-    min-width: 234px;
-  }
-  .hero .intro > div {
-    padding-bottom: 4px;
-  }
-}
 .hello {
   min-height: 1.25em;
 }

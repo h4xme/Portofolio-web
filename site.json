@@ -44,26 +44,19 @@
             "Bonjour!",
             "Ciao!"
           ],
-          "facts": {
-            "Based": "Jakarta, ID",
-            "Local": "{time} WIB",
-            "Focus": "Web development",
-            "Status": "Open for work"
-          },
-          "timezone": "Asia/Jakarta",
-          "description": "web · linux · open source",
+          "description": "PWN · Rev · Lover❤️",
           "introLabel": "Portfolio"
         },
         {
           "kind": "text",
           "label": "0x01 / About",
-          "description": "Aku Haekal, biasa dipanggil Mori. Di sini aku mencatat apa yang kubuat, apa yang gagal, dan apa yang kupelajari.",
+          "description": "Hi, I'm Haekal. I'm interested in networking and cybersecurity. I enjoy satisfying my curiosity by learning about technology.",
           "href": "/about",
-          "linkLabel": "Tentang Mori",
+          "linkLabel": "About Haekal",
           "orbit": true,
           "focus": [
             ["Binary Exploitation", "Heap Exploit · Kernel Exploit"],
-            ["Reverse Engineering", ".APK · LARP"],
+            ["Reverse Engineering", ".APK · ELF"],
             ["Cryptography", "Python · Project"]
           ]
         },
@@ -92,7 +85,7 @@
     {
       "slug": "writeups",
       "title": "Writeups",
-      "summary": "Catatan dan latihan Mori tentang algoritma, data, Linux, dan pengembangan web. Cari tulisan berdasarkan kategori, judul, acara, atau tag.",
+      "summary": "My CTF write-ups are primarily in the Binary Exploitation and Reverse Engineering category",
       "sections": [
         {
           "kind": "writeups",
@@ -104,7 +97,7 @@
     {
       "slug": "projects",
       "title": "Projects",
-      "summary": "Proyek web Mori beserta pratinjau, teknologi yang dipakai, dan alasan di balik pilihan desainnya.",
+      "summary": "A Collection of My Projects and Little Hobbies.",
       "sections": [
         {
           "kind": "projects",
@@ -117,7 +110,7 @@
     {
       "slug": "achievements",
       "title": "Record",
-      "summary": "Riwayat proyek dan pencapaian Mori dari tahun ke tahun.",
+      "summary": "My project history and achievements.",
       "sections": [
         {
           "kind": "achievements",
@@ -135,15 +128,15 @@
           "title": "Mori",
           "label": "0x01 / About",
           "subtitle": "PWN Larper · Jakarta, ID",
-          "description": "Namaku Haekal. Aku suka membuat aplikasi web yang nyaman dipakai dan mengulik Linux. Aku menulis tentang kode, eksperimen, dan keputusan desain di balik proyekku.",
+          "description": "binary number enthusiasts ",
           "orbit": true,
           "items": ["Binary Exploitation", "Linux", "Reverse Engineering"]
         }
       ]
     }
   ],
-  "ticker": ["Binary Exploitation", "Reverse Engineering", "Network Administration", "Troubleshooting"],
-  "footer": "Wannabe, huh?",
+  "ticker": ["Binary Exploitation", "Reverse Engineering", "Network Administration", "Networking"],
+  "footer": "Reach me at ",
   "links": [
     {
       "title": "Email",
@@ -159,6 +152,6 @@
     }
   ],
   "quote": "Seperti berjalan di gurun pasir pada hari yang terik, kita tidak pernah tahu kapan kita akan mati.",
-  "activity": "Catatan sepanjang tahun.",
+  "activity": "My Notes.",
   "contact": "Say hi."
 }

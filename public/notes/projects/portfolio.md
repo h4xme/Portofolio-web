@@ -5,7 +5,7 @@ date: 2026-12-28
 summary: Portofolio ini memakai Next.js dan Markdown. Setiap berkas artikel menghasilkan halaman detail dan satu baris pada arsip.
 tags: [Next.js, React, CSS]
 cover: /portfolio.webp
-alt: Halaman depan Mori dengan ilustrasi garis melingkar dan waktu Jakarta
+alt: Beranda Mori dengan ilustrasi simpul tiga lengkungan dari angka 0 dan 1 serta waktu Jakarta
 href: /
 linkLabel: Buka beranda
 ---
